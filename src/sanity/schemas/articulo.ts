@@ -133,6 +133,7 @@ export const articulo = defineType({
                   { title: 'Párrafo', value: 'paragraph' },
                   { title: 'Subtítulo (heading)', value: 'heading' },
                   { title: 'Cita (blockquote)', value: 'blockquote' },
+                  { title: 'Lista', value: 'list' },
                 ],
                 layout: 'radio',
               },

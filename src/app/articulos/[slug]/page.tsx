@@ -165,6 +165,11 @@ export default async function ArticuloPage({ params }: Props) {
         <article className="max-w-3xl mx-auto px-5 md:px-6 pt-2 pb-14 md:pb-20 prose-article font-article text-texto text-[1.05rem] leading-[1.75]">
           {art.content.map((block, i) => {
             if (block.type === 'heading') return <h2 key={i}>{block.text}</h2>
+            if (block.type === 'list') return (
+              <ul key={i} className="my-6 pl-6 list-disc marker:text-dorado space-y-2">
+                {(block.items ?? []).map((it, j) => <li key={j}>{it}</li>)}
+              </ul>
+            )
             if (block.type === 'blockquote') return (
               <blockquote
                 key={i}
