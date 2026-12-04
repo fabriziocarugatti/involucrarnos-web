@@ -1,5 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // El Club de las Ideas estuvo un rato en /club; ahora tiene su web propia.
+  async redirects() {
+    return [{ source: '/club/:path*', destination: 'https://club-de-las-ideas.vercel.app', permanent: false }]
+  },
   async headers() {
     return [
       {
