@@ -9,3 +9,6 @@ INTERNAL.md
 CONTEXT.md
 PENDIENTES.md
 .claude/worktrees/
+
+# Supabase CLI
+supabase/.temp/

@@ -517,12 +517,17 @@ supabase link --project-ref <ref>
 
 ## Estado actual
 
-**Última sesión: 2026-07-21.** Construido el **minisitio scrollytelling `/indicadores-trata`** en rama `feat/indicadores-trata` (sin commit aún): versión interactiva del Informe Piloto de Indicadores sobre Trata y Explotación de **Diaconía España** (2026 como espina + comparativa 2024). Arquitectura: `src/app/indicadores-trata/` autocontenido — `page.tsx` (metadata), `InformeInteractivo.tsx`, `mapa-es.ts` (paths SVG generados desde es-atlas TopoJSON con Mercator, NO dibujados a mano), `components/` (scrolly.tsx con IntersectionObserver estilo Scrollama, UnitGrid 292 puntos = 292 personas, MapaEspana con burbujas semaforizadas, ProgressNav rail+píldora, ui.tsx counters/barras, 3 archivos de capítulos). Datos en `src/data/indicadores-trata.ts`. Verificado con capturas mobile+desktop (Chrome DevTools MCP; el Browser pane devolvía frames blancos tras resize). Build verde: 25,7 kB propios / 186 kB First Load, ruta estática. **Pendiente inmediato: commit de la rama, decidir si el PDF 2024 en `public/docs/` puede ser público, OK de Diaconía para logo, y link de entrada desde la home/estudios.**
+**Última sesión: 2026-12-04.** Publicado el **minisitio `/club` del Club de las Ideas** (sede de Involucrados en Barrio Sur). Marca propia del Club (manual 19-11: Poppins + JetBrains Mono, papel/noche/naranja; NO aplica la regla dorado-sin-naranja, es otra marca como `/indicadores-trata`). Tiene hero, inauguración (jue 10-12; hora y dirección como hueco punteado en `page.tsx` → `INAUG`), cartelera (`src/lib/club/actividades.ts`), reglas de la casa y **«Mi club»: cuenta con mail y contraseña** en un **proyecto Supabase propio** `club-de-las-ideas` (ref `qfapexrgxsphuhvfqdco`, org Nerds, São Paulo), NO el de Involucrarnos. Tablas `club_socios` + `club_inscripciones` con RLS (cada socio ve y toca lo suyo); el equipo ve todo en la vista `club_inscriptos` (sin acceso por la API). Auth sin confirmación por mail (sin Brevo). Esquema y config en `~/claude/involucrarnos-context/club-supabase/` (CLI: `supabase db push` / `config push`); copia del SQL en `supabase/club/`. Contraseña de la base en `~/.claude/secrets/club-de-las-ideas.md`. Probado de punta a punta en local contra el proyecto real (alta con la actividad elegida, anotarse con un clic, baja, salir, aislamiento entre dos cuentas, contraseña incorrecta) y cuentas de prueba borradas.
 
 > Aprendizaje 2026-06-01: el 404 inicial al abrir la URL fue **timing de deploy de Vercel** (2-3 min), no un bug. Regla nueva: verificar siempre en preview con captura ANTES de dar OK (anotado en memoria global).
 
 ## Pendiente
 
+- `/club`: cargar hora y dirección de la inauguración (`INAUG` en `src/app/club/page.tsx`) y fechas de cada actividad (`fecha` en `src/lib/club/actividades.ts`)
+- `/club`: no hay «olvidé mi contraseña» (sin mails). Si alguien la pierde, se borra su usuario desde el panel de Supabase y se vuelve a registrar
+- `/club`: vista para el equipo más cómoda que el panel de Supabase (hoy: Table editor → `club_inscriptos`, o `supabase db query --linked`)
+- `/club`: OG image propia y link desde el Instagram del Club cuando se reserve el usuario
+- Seguridad (previo, no del club): `/api/admin/login` tiene una contraseña por defecto en el código (`ADMIN_PASSWORD || '…'`) y el repo es público — sacar el fallback
 - Commit + push de `feat/indicadores-trata` (repo PÚBLICO: confirmar antes que el PDF `public/docs/informe-piloto-diaconia-2024.pdf` y los logos de Diaconía tienen OK para publicarse)
 - Falta el PDF/documento oficial 2026 para el botón de descarga (hoy apunta al 2024)
 - Link de entrada al minisitio desde home y/o `/estudios` (hoy solo por URL directa)
@@ -532,12 +537,15 @@ supabase link --project-ref <ref>
 
 ## Hecho
 
+- 2026-12-04 — Minisitio `/club` del Club de las Ideas publicado: marca propia, cartelera con «Anotarme», «Mi club» con cuenta (mail + contraseña) y carnet con las actividades, proyecto Supabase propio con RLS, probado de punta a punta
 - 2026-07-21 — Minisitio interactivo `/indicadores-trata` (Diaconía España): 6 capítulos + hero + marco ético + cierre, scrollytelling sticky-graphic, unit viz 292 puntos, mapa España semaforizado 2024→2026, tablero interactivo, build verde verificado con capturas
 - 2026-07-21 — Generador `gen_mapa.py` (scratchpad) → `mapa-es.ts`: contorno real de España (es-atlas CCAA TopoJSON, proyección Mercator, Canarias inset) + coordenadas proyectadas de los 8 territorios
 - 2026-07-21 — Data file `src/data/indicadores-trata.ts` con TODOS los indicadores de ambos informes (2024/2026) tipados y con advertencias metodológicas
 
 ## Decisiones
 
+- 2026-12-04 — **El Club va como minisitio `/club` en este repo, no como artifact de claude.ai** — en un artifact solo escriben quienes tienen cuenta de claude.ai y permiso; acá cualquiera se registra. Si el Club consigue dominio propio, se apunta a esta ruta.
+- 2026-12-04 — **Club con Supabase Auth (mail + contraseña, sin confirmación por mail) en un proyecto Supabase propio** — Fab pidió omitir Brevo, y sin mails no hay enlace mágico. Proyecto aparte para no mezclar socios del Club con inscriptos de Involucrarnos. Clave publicable en el código (`src/lib/club/supabase.ts`): es pública por diseño, la seguridad está en RLS. Para anotarse hace falta cuenta (el carnet es la inscripción); el resto del sitio sigue sin login (regla 6).
 - 2026-07-21 — **Minisitio como ruta top-level `/indicadores-trata` con layout inmersivo propio** (sin Navbar global) y no como `/estudios/[slug]` — Fab pidió "involucrarnos/nombre-informe"; la plantilla de estudios no soporta scrollytelling. Co-branding Diaconía prominente (logo header + footer), firma Involucrarnos en el cierre.
 - 2026-07-21 — **Dataset: 2026 como columna vertebral + 2024 como capa comparativa** (evolución 4→8 territorios, 242→292 registros), elegido por Fab en AskUserQuestion.
 - 2026-07-21 — **Registro: castellano peninsular sobrio** (audiencia: autoridades/financiadores UE), "coste" no "costo", sin voseo — el sitio es el marco, no la voz.

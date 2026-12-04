@@ -1,0 +1,199 @@
+/* Club de las Ideas — marca del manual del 19-11-2026: papel + noche con el naranja solo para el punto final,
+   el globo, los botones y el carnet. Concepto: cartelera de club de barrio, bandas a todo el ancho. Todo bajo .club
+   para no tocar el resto del sitio. */
+.club {
+  --papel: #f5efe4;
+  --noche: #141a2e;
+  --pizarra: #2b3354;
+  --nar: #ff6b2c;
+  --durazno: #ffd9c4;
+  --bg: var(--papel);
+  --fg: var(--noche);
+  --suave: #4a5068;
+  --linea: #dcd3c3;
+  --campo: #fffaf2;
+  --banda: var(--noche);
+  --banda-fg: var(--papel);
+  --banda-suave: #b9bccb;
+  --ok: #1f7a4d;
+  --error: #b3261e;
+  --f-titulo: var(--club-poppins), system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --f-mono: var(--club-mono), ui-monospace, 'SF Mono', Menlo, monospace;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--f-titulo);
+  font-size: 17px;
+  line-height: 1.55;
+  min-height: 100vh;
+}
+.club *,
+.club *::before,
+.club *::after { box-sizing: border-box; }
+.club a { color: inherit; }
+.club :focus-visible { outline: 3px solid var(--nar); outline-offset: 3px; border-radius: 6px; }
+.club .w {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.club .p { color: var(--nar); }
+.club .mono { font-family: var(--f-mono); font-weight: 500; font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; }
+.club h1, .club h2, .club h3 { font-weight: 800; letter-spacing: -0.035em; line-height: 1.02; text-wrap: balance; margin: 0; }
+.club h2 { font-size: clamp(34px, 5.2vw, 56px); }
+.club section { padding-block: clamp(56px, 9vw, 104px); }
+
+/* cabecera */
+.club .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 22px; }
+.club .top img { height: 40px; width: auto; }
+.club .top nav { display: flex; gap: 22px; flex-wrap: wrap; align-items: center; }
+.club .top nav a { text-decoration: none; color: var(--suave); }
+.club .top nav a:hover { color: var(--fg); }
+.club .top nav a.entrar { color: var(--fg); font-weight: 600; border: 2px solid var(--fg); border-radius: 999px; padding: 6px 14px; }
+
+/* hero */
+.club .hero {
+  padding-block: clamp(28px, 6vw, 80px) clamp(48px, 8vw, 96px);
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: clamp(24px, 5vw, 64px);
+  align-items: center;
+}
+.club .hero h1 { font-size: clamp(52px, 9.4vw, 118px); }
+.club .hero .bajada { font-size: clamp(18px, 2vw, 21px); color: var(--suave); max-width: 34ch; margin: 26px 0 30px; }
+.club .hero .lugar { color: var(--suave); margin-bottom: 18px; }
+.club .acciones { display: flex; gap: 12px; flex-wrap: wrap; }
+.club .btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 22px; border-radius: 999px;
+  font: inherit; font-weight: 700; text-decoration: none; border: 2px solid var(--fg); background: transparent;
+  color: var(--fg); cursor: pointer; transition: transform 0.15s ease, background 0.15s ease;
+}
+.club .btn.lleno { background: var(--nar); border-color: var(--nar); color: var(--noche); }
+.club .btn.chico { padding: 9px 16px; font-size: 15px; }
+.club .btn:hover:not(:disabled) { transform: translateY(-2px); }
+.club .btn:disabled { opacity: 0.55; cursor: progress; }
+.club .banda .btn:not(.lleno) { border-color: var(--banda-fg); color: var(--banda-fg); }
+.club .iso { width: 100%; max-width: 420px; justify-self: center; color: var(--fg); }
+.club .iso circle { animation: club-escribe 1.4s ease-in-out infinite; }
+.club .iso circle:nth-child(2) { animation-delay: 0.2s; }
+.club .iso circle:nth-child(3) { animation-delay: 0.4s; }
+@keyframes club-escribe { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-2.2px); } }
+
+/* bandas noche */
+.club .banda { background: var(--banda); color: var(--banda-fg); }
+.club .inaug { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(20px, 5vw, 72px); align-items: end; }
+.club .inaug .k { color: var(--nar); }
+.club .inaug .dia { font-size: clamp(40px, 7vw, 84px); margin-top: 14px; }
+.club .inaug p { color: var(--banda-suave); max-width: 44ch; margin: 0 0 18px; }
+.club .chips { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
+.club .chip {
+  font-family: var(--f-mono); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; padding: 9px 14px;
+  border-radius: 999px; background: var(--nar); color: var(--noche); font-weight: 500;
+}
+.club .chip.hueco { background: transparent; color: var(--banda-fg); border: 1.5px dashed var(--banda-suave); }
+
+/* la idea */
+.club .idea { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 6vw, 88px); align-items: start; }
+.club .idea p { color: var(--suave); margin: 0 0 16px; max-width: 52ch; }
+.club .idea p strong { color: var(--fg); }
+
+/* ejes */
+.club .ejes h2 { margin-bottom: 40px; }
+.club .ejes ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--fg); }
+.club .ejes li { padding: 26px 24px 8px 0; border-right: 1px solid var(--linea); min-width: 0; }
+.club .ejes li + li { padding-left: 24px; }
+.club .ejes li:last-child { border-right: 0; }
+.club .ejes h3 { font-size: clamp(24px, 2.6vw, 30px); margin-bottom: 12px; }
+.club .ejes p { color: var(--suave); margin: 0; }
+
+/* cartelera */
+.club .cartelera .cab { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; margin-bottom: 30px; }
+.club .cartelera .cab .mono { color: var(--suave); }
+.club .fila {
+  display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr) minmax(0, 1fr) auto; gap: 24px;
+  padding-block: 24px; border-top: 1px solid var(--linea); align-items: baseline;
+}
+.club .fila:last-of-type { border-bottom: 1px solid var(--linea); }
+.club .fila .mono { color: var(--nar); }
+.club .fila h3 { font-size: clamp(23px, 2.6vw, 30px); }
+.club .fila p { margin: 0; color: var(--suave); }
+.club .fila .cuando { display: block; margin-top: 6px; color: var(--fg); font-weight: 600; font-size: 15px; }
+.club .fila .anotado { font-family: var(--f-mono); font-size: 12.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ok); white-space: nowrap; }
+
+.club .msg { font-size: 15px; margin: 0; }
+.club .msg.ok { color: var(--ok); font-weight: 600; }
+.club .msg.error { color: var(--error); font-weight: 600; }
+.club .banda .msg.ok { color: #7fe0aa; }
+.club .banda .msg.error { color: #ffb4a8; }
+
+/* reglas + carnet */
+.club .casa { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(28px, 6vw, 80px); align-items: center; }
+.club .casa .sub { color: var(--banda-suave); margin: 14px 0 30px; }
+.club .reglas { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.club .reglas li { font-size: clamp(21px, 2.4vw, 27px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; display: flex; gap: 14px; }
+.club .reglas li::before { content: ''; flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--nar); margin-top: 0.42em; }
+
+/* mi club */
+.club .mi { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(28px, 6vw, 80px); align-items: start; }
+.club .mi .sub { color: var(--banda-suave); margin: 14px 0 0; max-width: 40ch; }
+.club .carnet {
+  background: var(--nar); color: var(--noche); border-radius: 22px; padding: 26px; width: 100%;
+  box-shadow: 0 22px 40px -18px rgba(0, 0, 0, 0.45);
+}
+.club .carnet .c1 { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+.club .carnet .c1 img { height: 30px; width: auto; }
+.club .carnet .socio { font-size: clamp(24px, 3vw, 30px); font-weight: 800; letter-spacing: -0.03em; margin: 22px 0 16px; overflow-wrap: anywhere; }
+.club .carnet dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 0 0 18px; font-size: 15px; }
+.club .carnet dt { font-family: var(--f-mono); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; padding-top: 3px; }
+.club .carnet dd { margin: 0; font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.club .carnet ul { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 8px; }
+.club .carnet ul li { display: flex; justify-content: space-between; gap: 12px; border-top: 1.5px solid rgba(20, 26, 46, 0.25); padding-top: 8px; font-weight: 600; }
+.club .carnet ul li .mono { font-size: 11px; white-space: nowrap; }
+.club .carnet .vacio { margin: 0 0 18px; font-weight: 500; }
+.club .carnet .btn { border-color: var(--noche); color: var(--noche); }
+.club .carnet form { display: grid; gap: 12px; }
+.club .carnet input {
+  font: inherit; font-size: 16px; padding: 12px 14px; border-radius: 12px; border: 2px solid var(--noche); background: var(--papel);
+  color: var(--noche); width: 100%; min-width: 0;
+}
+.club .carnet .msg.ok { color: var(--noche); }
+.club .carnet .msg { color: var(--noche); font-size: 14px; }
+.club .carnet label { display: grid; gap: 6px; min-width: 0; }
+.club .carnet label .mono { font-size: 11px; }
+.club .carnet .dos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.club .carnet .btn.oscuro { background: var(--noche); border-color: var(--noche); color: var(--papel); }
+.club .pestanas { display: flex; gap: 6px; margin: 4px 0 16px; background: rgba(20, 26, 46, 0.12); border-radius: 999px; padding: 4px; }
+.club .pestanas button {
+  flex: 1; font: inherit; font-weight: 700; font-size: 14px; border: 0; border-radius: 999px; padding: 9px 12px;
+  background: transparent; color: var(--noche); cursor: pointer;
+}
+.club .pestanas button[aria-selected='true'] { background: var(--papel); }
+.club .carnet .baja { display: inline-flex; align-items: center; gap: 10px; flex: none; }
+.club .carnet .quitar {
+  font: inherit; font-size: 12px; font-weight: 600; background: none; border: 0; padding: 0; color: var(--noche);
+  text-decoration: underline; cursor: pointer;
+}
+.club .fila .msg { display: block; margin-top: 6px; font-size: 14px; }
+.club .carnet .msg.error { color: var(--noche); background: rgba(255, 255, 255, 0.45); padding: 8px 12px; border-radius: 10px; }
+.club .carnet a.dev { font-size: 13px; overflow-wrap: anywhere; }
+
+/* pie */
+.club footer { padding-block: 48px 56px; border-top: 1px solid var(--linea); }
+.club footer .w { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; }
+.club footer img { height: 46px; width: auto; }
+.club footer .firma { color: var(--suave); margin-top: 12px; }
+.club footer .sala { color: var(--suave); max-width: 36ch; margin: 0; }
+
+@media (max-width: 820px) {
+  .club .hero, .club .idea, .club .casa, .club .inaug, .club .mi { grid-template-columns: 1fr; }
+  .club .iso { max-width: 220px; justify-self: start; order: -1; }
+  .club .ejes ul { grid-template-columns: 1fr; }
+  .club .ejes li, .club .ejes li + li { padding: 22px 0; border-right: 0; border-bottom: 1px solid var(--linea); }
+  .club .fila { grid-template-columns: 1fr; gap: 10px; }
+  .club .carnet .dos { grid-template-columns: 1fr; }
+  .club .top nav a:not(.entrar) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .club .iso circle { animation: none; }
+  .club .btn { transition: none; }
+}
